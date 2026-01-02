@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Security Assignment - Vulnerable Django App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f9f9f9;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        h2 {
+            text-align: center;
+            color: #28a745;
+            margin-bottom: 30px;
+        }
+        .box {
+            border: 2px solid #ccc;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .danger { border-color: #dc3545; background: #ffe6e6; }
+        .success { border-color: #28a745; background: #e6ffe6; }
+        .warning { border-color: #ffc107; background: #fff3cd; }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            margin: 10px 0;
+        }
+        ul li a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        ul li a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        .auth-links {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .auth-links a {
+            margin: 0 10px;
+            color: #28a745;
+            font-weight: bold;
+        }
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔥 Vulnerable Django Application</h1>
+    <h2>Web Security Assignment - CSRF, XSS, SQL Injection</h2>
+    
+    {% if user.is_authenticated %}
+        <div class="box success">
+            <h2>👋 Welcome, {{ user.username }}!</h2>
+            <div class="auth-links">
+                <a href="/accounts/dashboard/">Go to Dashboard</a> | 
+                <a href="/accounts/logout/">Logout</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="box danger">
+            <h2>🔐 Login Required</h2>
+            <div class="auth-links">
+                <p><a href="/accounts/login/">Login Here</a> to test the vulnerabilities</p>
+            </div>
+        </div>
+    {% endif %}
+    
+    <div class="box">
+        <h2>📋 Available Applications</h2>
+        <ul>
+            <li>🔑 <a href="/csrf/change-password/">CSRF Attack - Change Password</a></li>
+            <li>👤 <a href="/xss/profile/4/">XSS Attack - User Profile (Attacker)</a></li>
+            <li>👤 <a href="/xss/profile/1/">XSS Attack - User Profile (Alice)</a></li>
+            <li>🛡️ <a href="/sqli/login/">SQL Injection - Vulnerable Login</a></li>
+            <li>⚙️ <a href="/admin/">Django Admin (admin/admin123)</a></li>
+            <li>💾 <a href="http://localhost:5556" target="_blank">SQLite Database Viewer</a></li>
+        </ul>
+    </div>
+    
+    <div class="box success">
+        <h2>🎯 Attack Files</h2>
+        <ul>
+            <li>📄 <a href="/static/csrf_attack.html">CSRF Attack HTML File</a></li>
+            <li>📄 <a href="/static/xss_worm.js">XSS Worm JavaScript</a></li>
+            <li>📄 <a href="/static/sql_payload.txt">SQL Injection Payload</a></li>
+        </ul>
+    </div>
+    
+    <div class="box warning">
+        <h2>⚠️ Test Users</h2>
+        <ul>
+            <li><strong>admin</strong> / admin123</li>
+            <li><strong>alice</strong> / alice123</li>
+            <li><strong>bob</strong> / bob123</li>
+            <li><strong>victim</strong> / victim123</li>
+            <li><strong>attacker</strong> / attacker123</li>
+        </ul>
+    </div>
+</body>
+</html>

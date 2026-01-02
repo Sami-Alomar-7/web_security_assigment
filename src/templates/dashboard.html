@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f9f9f9;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        p {
+            text-align: center;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        .box {
+            border: 2px solid #ccc;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            background: #fff;
+        }
+        .success { border-color: #28a745; background: #e6ffe6; }
+        .warning { border-color: #ffc107; background: #fff3cd; }
+        .danger { border-color: #dc3545; background: #ffe6e6; }
+        
+        h3 {
+            margin-top: 0;
+            color: #28a745;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            margin: 10px 0;
+        }
+        ul li a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+        ul li a:hover {
+            text-decoration: underline;
+        }
+        .logout {
+            text-align: center;
+            margin-top: 30px;
+        }
+        button {
+            background: #dc3545;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <h1>👋 Welcome, {{ request.user.username }}!</h1>
+    <p>You are logged in as a regular user.</p>
+    
+    <div class="box success">
+        <h3>✅ Available Actions</h3>
+        <ul>
+            <li><a href="/csrf/change-password/">Change Password (CSRF vulnerable)</a></li>
+            <li><a href="/xss/profile/1/">View Profiles (XSS vulnerable)</a></li>
+            <li><a href="/sqli/login/">SQL Injection Test</a></li>
+            <li><a href="/">Home Page</a></li>
+        </ul>
+    </div>
+    
+    <div class="logout">
+        <form method="post" action="/accounts/logout/">
+            <button type="submit">🚪 Logout</button>
+        </form>
+    </div>
+</body>
+</html>

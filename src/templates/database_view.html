@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Viewer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f9f9f9;
+            color: #333;
+        }
+        h1, h2, h3 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        h1 {
+            color: #007bff;
+        }
+        h2 {
+            color: #28a745;
+        }
+        .box {
+            border: 2px solid #ccc;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            background: #fff;
+        }
+        .success { border-color: #28a745; background: #e6ffe6; }
+        .danger { border-color: #dc3545; background: #ffe6e6; }
+        .warning { border-color: #ffc107; background: #fff3cd; }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #007bff;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        .highlight {
+            background: #fffacd;
+            font-weight: bold;
+        }
+        .before {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .after {
+            color: #28a745;
+            font-weight: bold;
+        }
+        ol {
+            margin: 20px;
+            padding-left: 40px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 Database Viewer</h1>
+    <h2>User Passwords (Before/After CSRF Attack)</h2>
+    
+    <div class="box warning">
+        <table>
+            <tr>
+                <th>Username</th>
+                <th>Password Hash (auth_user)</th>
+                <th>Raw Password (core_userprofile)</th>
+                <th>Nickname</th>
+            </tr>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.username }}</td>
+                <td>{{ user.password|slice:":30" }}...</td>
+                <td class="highlight">
+                    {% if user.userprofile.raw_password %}
+                        {{ user.userprofile.raw_password }}
+                    {% else %}
+                        (empty)
+                    {% endif %}
+                </td>
+                <td>{{ user.userprofile.nickname }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    
+    <div class="box success">
+        <h3>📸 Screenshot Instructions</h3>
+        <ol>
+            <li>Take screenshot <span class="before">BEFORE</span> CSRF attack (raw_password = original)</li>
+            <li>Take screenshot <span class="after">AFTER</span> CSRF attack (raw_password = <strong>Sami_53123</strong> for victim)</li>
+            <li>Compare the two screenshots</li>
+        </ol>
+    </div>
+    
+    <div style="text-align:center;">
+        <a href="/">← Back to Home</a>
+    </div>
+</body>
+</html>

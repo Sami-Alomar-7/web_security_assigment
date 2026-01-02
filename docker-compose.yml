@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: vuln_django_app
+    volumes:
+      - .:/app
+      - ./static:/app/static 
+    working_dir: /app/src
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=django-insecure-vulnerable-key-for-testing
+      - ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
+    restart: unless-stopped
+
+  sqlite-web:
+    image: coleifer/sqlite-web
+    container_name: sqlite_viewer
+    ports:
+      - "5556:8080"
+    volumes:
+      - ./src/db.sqlite3:/db.sqlite3
+    command: sqlite_web -H 0.0.0.0 -p 8080 /db.sqlite3
+    depends_on:
+      - web
